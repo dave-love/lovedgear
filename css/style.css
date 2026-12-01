@@ -1,0 +1,51 @@
+*, *:before, *:after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 20px 40px;
+  max-width: 900px;
+  margin-inline: auto;
+  background: #000;
+  color: #fff;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+header { padding: 2rem 0 1rem; }
+header h1 { margin: 0; font-size: 2rem; font-weight: normal; }
+header p { margin: 0.25rem 0 0; }
+header a { color: #fff; }
+
+a { color: #fff; }
+
+/* Home page list */
+.products {
+  margin: 2rem 0;
+  padding-left: 2rem;
+  font-size: 1.3rem;
+}
+.products li { margin-bottom: 0.75rem; }
+
+/* Product page photo tiles */
+.photos {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 2rem 0;
+}
+@media (min-width: 600px) {
+  .photos { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .photos { grid-template-columns: 1fr 1fr 1fr; }
+}
+.photos img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.description { margin-top: 2rem; }
