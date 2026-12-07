@@ -17,6 +17,13 @@ header h1 { margin: 0; font-size: 2rem; font-weight: normal; }
 header p { margin: 0.25rem 0 0; }
 header a { color: #fff; }
 
+.header-image {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+  margin: 1rem auto;
+}
+
 a { color: #fff; }
 
 /* Home page list */
