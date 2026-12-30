@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart · Loved Gear</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html">← Loved Gear</a>
+  <h1>Cart (<span data-cart-count>0</span>)</h1>
+</header>
+
+<main>
+  <div id="cart-items"></div>
+  <div id="cart-summary" class="cart-summary"></div>
+</main>
+
+<script src="js/cart.js"></script>
+<script>
+  const itemsEl = document.getElementById('cart-items');
+  const summaryEl = document.getElementById('cart-summary');
+
+  function render() {
+    const cart = getCart();
+    itemsEl.innerHTML = '';
+    summaryEl.innerHTML = '';
+
+    if (cart.length === 0) {
+      const p = document.createElement('p');
+      p.textContent = 'Your cart is empty.';
+      itemsEl.appendChild(p);
+      return;
+    }
+
+    let subtotal = 0;
+
+    cart.forEach(item => {
+      subtotal += item.price * item.qty;
+
+      const row = document.createElement('div');
+      row.className = 'cart-row';
+
+      const img = document.createElement('img');
+      img.src = item.image;
+      img.alt = item.name;
+
+      const info = document.createElement('div');
+      info.className = 'cart-info';
+
+      const name = document.createElement('p');
+      name.textContent = item.option;
+
+      const price = document.createElement('p');
+      price.className = 'price';
+      price.textContent = '$' + item.price.toFixed(2);
+
+      const qtyWrap = document.createElement('div');
+      qtyWrap.className = 'qty';
+
+      const minus = document.createElement('button');
+      minus.type = 'button';
+      minus.textContent = '−';
+      minus.setAttribute('aria-label', 'Decrease quantity');
+      minus.addEventListener('click', () => { setQty(item.sku, item.qty - 1); render(); });
+
+      const qty = document.createElement('span');
+      qty.textContent = item.qty;
+
+      const plus = document.createElement('button');
+      plus.type = 'button';
+      plus.textContent = '+';
+      plus.setAttribute('aria-label', 'Increase quantity');
+      plus.addEventListener('click', () => { setQty(item.sku, item.qty + 1); render(); });
+
+      qtyWrap.append(minus, qty, plus);
+
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'remove';
+      remove.textContent = 'Remove';
+      remove.addEventListener('click', () => { removeFromCart(item.sku); render(); });
+
+      info.append(name, price, qtyWrap, remove);
+      row.append(img, info);
+      itemsEl.appendChild(row);
+    });
+
+    const total = document.createElement('p');
+    total.className = 'subtotal';
+    total.textContent = 'Subtotal: $' + subtotal.toFixed(2);
+
+    const btn = document.createElement('button');
+    btn.id = 'checkout-button';
+    btn.type = 'button';
+    btn.className = 'add-to-cart';
+    btn.textContent = 'Checkout';
+    btn.addEventListener('click', checkout);
+
+    const note = document.createElement('p');
+    note.className = 'notes';
+    note.textContent = 'Shipping and taxes are calculated at checkout.';
+
+    summaryEl.append(total, btn, note);
+  }
+
+  render();
+</script>
+
+</body>
+</html>
